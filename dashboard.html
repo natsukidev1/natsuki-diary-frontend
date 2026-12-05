@@ -2,9 +2,103 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Natsuki's Diary - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { serif: ['Lora', 'serif'], sans: ['Nunito', 'sans-serif'] },
+            colors: {
+                'diary-bg': '#fdfaf6',
+                'diary-ink': '#3e2723',
+                'diary-accent': '#9c89b8',
+                'diary-accent-hover': '#8a75a8',
+            }
+          }
+        }
+      }
+    </script>
 </head>
-<body>
-    <h1>Cargando mi refugio...</h1>
+<body class="bg-diary-bg font-sans text-diary-ink min-h-screen">
+    <!-- Encabezado -->
+    <header class="bg-white border-b border-stone-200 p-4 flex justify-between items-center sticky top-0 z-10 shadow-sm">
+        <h1 class="text-2xl font-serif font-bold text-diary-ink">Mi Refugio</h1>
+        <div class="flex items-center gap-4">
+            <span class="text-sm text-stone-500 hidden sm:inline">Bienvenida, <span id="usuario-actual" class="font-semibold text-diary-accent">Natsuki</span></span>
+            <button id="boton-logout" class="text-sm text-stone-500 hover:text-red-500 transition">Salir</button>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6 space-y-8">
+        
+        <!-- Formulario de Nueva Entrada -->
+        <section class="bg-white p-6 rounded-2xl shadow-md border border-stone-200">
+            <h2 class="text-xl font-serif font-semibold mb-4">Escribir en el Diario</h2>
+            <form id="form-entrada" class="space-y-4">
+                <div>
+                    <input type="text" id="titulo" placeholder="Título de mi día..." required
+                        class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-diary-accent bg-stone-50 font-serif text-lg">
+                </div>
+                <div>
+                    <textarea id="contenido" rows="4" placeholder="¿Qué ha pasado hoy?..." required
+                        class="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-diary-accent bg-stone-50 resize-none"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">¿Cómo me siento?</label>
+                    <div id="contenedor-estados" class="flex flex-wrap gap-2">
+                        <!-- Los estados se inyectarán aquí -->
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button type="submit" class="bg-diary-accent text-white font-semibold px-6 py-2 rounded-lg hover:bg-diary-accent-hover transition shadow-sm">
+                        Guardar Entrada
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <button id="btn-nuevo-estado" class="mb-6 bg-white border border-diary-accent text-diary-accent px-4 py-2 rounded-lg font-medium hover:bg-diary-accent hover:text-white transition">
+            + Crear nuevo estado de ánimo
+        </button>
+
+        <!-- Línea de Tiempo -->
+        <section>
+            <h2 class="text-2xl font-serif font-bold mb-6 border-b border-stone-200 pb-2">Mi Línea de Tiempo</h2>
+            
+            <div id="timeline" class="space-y-6">
+                <!-- Las entradas se inyectarán aquí -->
+                <p class="text-center text-stone-400 italic py-10">Aún no hay recuerdos escritos...</p>
+            </div>
+        </section>
+
+        <!-- Modal para crear estado -->
+        <div id="modal-estado" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white p-6 rounded-2xl shadow-xl w-full max-w-sm">
+                <h3 class="text-xl font-serif font-bold mb-4">Nuevo Estado</h3>
+                <form id="form-estado" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Nombre</label>
+                        <input type="text" id="nombre-estado" required class="w-full px-3 py-2 border border-stone-300 rounded-lg focus:ring-diary-accent focus:border-diary-accent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">Color</label>
+                        <input type="text" id="color-estado" value="#9c89b8" required placeholder="#000000" pattern="^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$" title="Escribe un código hexadecimal válido, por ejemplo #9c89b8" class="w-full px-3 py-2 border border-stone-300 rounded-lg focus:ring-diary-accent focus:border-diary-accent font-mono uppercase">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" id="btn-cancelar-estado" class="px-4 py-2 text-stone-500 font-medium hover:bg-stone-100 rounded-lg">Cancelar</button>
+                        <button type="submit" class="px-4 py-2 bg-diary-accent text-white font-semibold rounded-lg hover:bg-diary-accent-hover">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="dashboard.js"></script>
 </body>
 </html>
