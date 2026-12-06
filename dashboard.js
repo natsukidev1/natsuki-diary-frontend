@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Cargar los estados disponibles
     async function cargarEstados() {
         try {
-            const respuesta = await fetchConToken('http://127.0.0.1:8000/estados');
+            const respuesta = await fetchConToken('http://127.0.0.1:8002/estados');
             const estados = await respuesta.json();
             
             contenedorEstados.innerHTML = '';
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Cargar las entradas en la línea de tiempo (SEGURO CONTRA XSS)
     async function cargarEntradas() {
         try {
-            const respuesta = await fetchConToken('http://127.0.0.1:8000/entradas');
+            const respuesta = await fetchConToken('http://127.0.0.1:8002/entradas');
             const entradas = await respuesta.json();
             
             timeline.innerHTML = '';
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSubmit.textContent = 'Guardando...';
 
         try {
-            const respuesta = await fetchConToken('http://127.0.0.1:8000/entradas', {
+            const respuesta = await fetchConToken('http://127.0.0.1:8002/entradas', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ titulo, contenido, estados_ids })
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const color = document.getElementById('color-estado').value;
 
             try {
-                const respuesta = await fetchConToken('http://127.0.0.1:8000/estados', {
+                const respuesta = await fetchConToken('http://127.0.0.1:8002/estados', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ nombre, color })

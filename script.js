@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSubmit.textContent = 'Entrando...';
 
         try {
-            const respuesta = await fetch('http://127.0.0.1:8000/usuarios/login', {
+            const respuesta = await fetch('http://127.0.0.1:8002/usuarios/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password })
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSubmit.textContent = 'Creando...';
 
         try {
-            const respuesta = await fetch('http://127.0.0.1:8000/usuarios/registro', {
+            const respuesta = await fetch('http://127.0.0.1:8002/usuarios/registro', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password })
